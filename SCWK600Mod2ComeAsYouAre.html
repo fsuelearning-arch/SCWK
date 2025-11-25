@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflection Worksheet</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100%;
+      width: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .reflection-section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a202c;
+      margin: 0 0 16px 0;
+    }
+
+    .intro-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4a5568;
+      margin-bottom: 24px;
+    }
+
+    .questions-list {
+      background: #f7fafc;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .questions-list ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .questions-list li {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #2d3748;
+      margin-bottom: 12px;
+    }
+
+    .questions-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 200px;
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .text-input::placeholder {
+      color: #a0aec0;
+    }
+
+    .copy-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .copy-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .copy-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+    }
+
+    .copy-button:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 16px;
+      color: #38a169;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <div class="reflection-section">
+    <h2 class="section-title" id="section1-title">Before Reading Reflection</h2>
+    <p class="intro-text" id="section1-intro">Before exploring the article, pause and imagine yourself facilitating your first group session. Use the box below to capture what you picture.</p>
+    <div class="questions-list">
+     <ul>
+      <li>What does the room look like?</li>
+      <li>What sounds do you notice as people come in?</li>
+      <li>How does your body feel as you prepare to begin?</li>
+      <li>What energy or emotions do you sense from the group members?</li>
+      <li>How do you picture yourself interacting with them as the facilitator?</li>
+     </ul>
+    </div><textarea class="text-input" id="reflection1" placeholder="Type your reflection here..." aria-label="Before reading reflection response"></textarea>
+   </div>
+   <div class="reflection-section">
+    <h2 class="section-title" id="section2-title">After Reading Reflection</h2>
+    <p class="intro-text" id="section2-intro">After reading the article, return to your original scene. Use the box below to reflect on how the article shifted or expanded your understanding of facilitating a group.</p>
+    <div class="questions-list">
+     <ul>
+      <li>What changed in how you imagine the group feeling or functioning?</li>
+      <li>What new responsibilities or dynamics do you now expect as the facilitator?</li>
+      <li>How did the article influence your sense of what real group work looks like?</li>
+      <li>What surprised you or clarified what to expect in practice?</li>
+     </ul>
+    </div><textarea class="text-input" id="reflection2" placeholder="Type your reflection here..." aria-label="After reading reflection response"></textarea>
+   </div>
+   <div class="copy-section"><button class="copy-button" id="copy-button">Copy My Responses</button>
+    <div class="success-message" id="success-message">
+     ✓ Responses copied to clipboard!
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      section1_title: "Before Reading Reflection",
+      section1_intro: "Before exploring the article, pause and imagine yourself facilitating your first group session. Use the box below to capture what you picture.",
+      section2_title: "After Reading Reflection",
+      section2_intro: "After reading the article, return to your original scene. Use the box below to reflect on how the article shifted or expanded your understanding of facilitating a group.",
+      button_text: "Copy My Responses",
+      background_color: "#f7d794",
+      surface_color: "#ffffff",
+      text_color: "#1a202c",
+      primary_action_color: "#778ca3",
+      secondary_text_color: "#4a5568"
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('section1-title').textContent = config.section1_title || defaultConfig.section1_title;
+      document.getElementById('section1-intro').textContent = config.section1_intro || defaultConfig.section1_intro;
+      document.getElementById('section2-title').textContent = config.section2_title || defaultConfig.section2_title;
+      document.getElementById('section2-intro').textContent = config.section2_intro || defaultConfig.section2_intro;
+      document.getElementById('copy-button').textContent = config.button_text || defaultConfig.button_text;
+
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      
+      document.body.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+      
+      const sections = document.querySelectorAll('.reflection-section');
+      sections.forEach(section => {
+        section.style.background = config.surface_color || defaultConfig.surface_color;
+      });
+
+      const titles = document.querySelectorAll('.section-title');
+      titles.forEach(title => {
+        title.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      const introTexts = document.querySelectorAll('.intro-text');
+      introTexts.forEach(text => {
+        text.style.color = config.secondary_text_color || defaultConfig.secondary_text_color;
+      });
+
+      const questionItems = document.querySelectorAll('.questions-list li');
+      questionItems.forEach(item => {
+        item.style.color = config.text_color || defaultConfig.text_color;
+      });
+
+      const copyBtn = document.getElementById('copy-button');
+      copyBtn.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_text_color || defaultConfig.secondary_text_color,
+            set: (value) => {
+              config.secondary_text_color = value;
+              window.elementSdk.setConfig({ secondary_text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["section1_title", config.section1_title || defaultConfig.section1_title],
+        ["section1_intro", config.section1_intro || defaultConfig.section1_intro],
+        ["section2_title", config.section2_title || defaultConfig.section2_title],
+        ["section2_intro", config.section2_intro || defaultConfig.section2_intro],
+        ["button_text", config.button_text || defaultConfig.button_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    document.getElementById('copy-button').addEventListener('click', async function() {
+      const reflection1 = document.getElementById('reflection1').value;
+      const reflection2 = document.getElementById('reflection2').value;
+      
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const section1Title = config.section1_title || defaultConfig.section1_title;
+      const section2Title = config.section2_title || defaultConfig.section2_title;
+      
+      const combinedText = `${section1Title}\n\n${reflection1}\n\n---\n\n${section2Title}\n\n${reflection2}`;
+      
+      try {
+        await navigator.clipboard.writeText(combinedText);
+        
+        const successMessage = document.getElementById('success-message');
+        successMessage.classList.add('show');
+        
+        setTimeout(() => {
+          successMessage.classList.remove('show');
+        }, 3000);
+      } catch (err) {
+        const successMessage = document.getElementById('success-message');
+        successMessage.textContent = '⚠ Unable to copy. Please select and copy manually.';
+        successMessage.style.color = '#e53e3e';
+        successMessage.classList.add('show');
+        
+        setTimeout(() => {
+          successMessage.classList.remove('show');
+          successMessage.textContent = '✓ Responses copied to clipboard!';
+          successMessage.style.color = '#38a169';
+        }, 3000);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a417c0011f18f50',t:'MTc2NDA3NzI1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
